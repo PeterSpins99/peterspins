@@ -1,0 +1,21 @@
+{
+  "_uitleg": "Optredens van PeterSpins. Voeg een optreden toe als nieuw blok en draai daarna 'python3 _build/build.py'. public=false betekent besloten: wordt wel onder Binnenkort getoond, maar niet bij Laatst gedraaid en niet aan Google doorgegeven.",
+  "venues": {
+    "Bar Kruk": { "city": "Rotterdam", "street": "" },
+    "KV Vitesse": { "city": "", "street": "" }
+  },
+  "events": [
+    { "date": "2027-01-10", "start": "15:00", "end": "19:00", "title": "1 jaar Bar Kruk", "venue": "Bar Kruk", "tag": "Feest", "public": true },
+    { "date": "2027-03-13", "start": "19:00", "end": "00:30", "title": "Besloten feest", "venue": "", "tag": "Besloten", "public": false },
+
+    { "date": "2026-09-19", "start": "22:00", "title": "Britpop Night", "venue": "Bar Kruk", "tag": "Vinyl DJ", "public": true },
+    { "date": "2026-08-29", "start": "18:30", "title": "Besloten feest", "venue": "", "tag": "Besloten", "public": false },
+    { "date": "2026-07-18", "start": "15:00", "title": "Besloten feest", "venue": "", "tag": "Besloten", "public": false },
+    { "date": "2026-06-28", "start": "16:00", "title": "Vinyl on Sunday", "venue": "Bar Kruk", "tag": "Vinyl DJ", "public": true },
+    { "date": "2026-05-31", "start": "16:00", "title": "Vinyl on Sunday", "venue": "Bar Kruk", "tag": "Vinyl DJ", "public": true },
+    { "date": "2026-05-30", "start": "18:00", "title": "BBQ Party", "venue": "KV Vitesse", "tag": "Feest", "public": true },
+    { "date": "2026-04-26", "start": "20:30", "title": "Vinyl on Sunday · Koningsdag", "venue": "Bar Kruk", "tag": "Vinyl DJ", "public": true },
+    { "date": "2026-03-29", "start": "16:00", "title": "Vinyl on Sunday", "venue": "Bar Kruk", "tag": "Vinyl DJ", "public": true },
+    { "date": "2026-02-14", "start": "22:00", "title": "Valentine's Night", "venue": "Bar Kruk", "tag": "Vinyl DJ", "public": true }
+  ]
+}
