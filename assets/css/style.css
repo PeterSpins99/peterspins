@@ -103,6 +103,8 @@ h1,h2,h3,p{margin:0}
 .event time{font-stretch:62%;font-weight:900;font-size:56px;line-height:1}
 .event strong{font-size:24px}
 .event .where{font-size:17px}
+.agenda a{color:var(--paper);text-decoration-thickness:1px;text-underline-offset:3px}
+.agenda a:hover{color:var(--paper);text-decoration-thickness:3px}
 .event .tag{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 @media (max-width:600px){.event{grid-template-columns:96px minmax(0,1fr)}.event time{font-size:40px}.event .tag{grid-column:2}}
 .empty{margin-top:20px}

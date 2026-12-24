@@ -61,24 +61,30 @@ def main():
     def label(d):
         return f"{d.day:02d}.{d.month:02d}"
 
+    def venue_html(name):
+        url = venues.get(name, {}).get("url")
+        if name and url:
+            return f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(name)}</a>'
+        return esc(name)
+
     up_html = []
     for e in upcoming:
         when = e["_start"] + (f" – {e['_end']}" if e["_end"] else "")
-        where = " · ".join(x for x in [e.get("venue", ""), when] if x)
+        where = " · ".join(x for x in [venue_html(e.get("venue", "")), esc(when)] if x)
         tag = e.get("tag", "")
         private = "" if e.get("public", True) else ' data-private="1"'
         up_html.append(
             f'<li class="event" data-end="{e["_finish"].isoformat(timespec="minutes")}"'
-            f' data-label="{label(e["_d"])}" data-venue="{esc(e.get("venue", ""))}"{private}>'
+            f' data-label="{label(e["_d"])}" data-venue="{esc(e.get("venue", ""))}" data-venue-url="{esc(venues.get(e.get("venue", ""), {}).get("url", ""))}"{private}>'
             f'<time datetime="{e["_d"].isoformat()}">{label(e["_d"])}</time>'
-            f'<div><strong>{esc(e["title"])}</strong><br><span class="where">{esc(where)}</span></div>'
+            f'<div><strong>{esc(e["title"])}</strong><br><span class="where">{where}</span></div>'
             + (f'<span class="tag">{esc(tag)}</span>' if tag else "")
             + "</li>"
         )
 
     past_html = []
     for e in past[:PAST_COUNT]:
-        venue = f' · {esc(e["venue"])}' if e.get("venue") else ""
+        venue = f' · {venue_html(e["venue"])}' if e.get("venue") else ""
         past_html.append(
             f'<li><time datetime="{e["_d"].isoformat()}">{label(e["_d"])}</time>{esc(e["title"])}{venue}</li>'
         )
@@ -121,13 +127,15 @@ def main():
             address["streetAddress"] = v["street"]
         if v.get("city"):
             address["addressLocality"] = v["city"]
+        if v.get("postcode"):
+            address["postalCode"] = v["postcode"]
         ev = {
             "@type": "MusicEvent",
             "name": f'{e["title"]} · PeterSpins',
             "startDate": f'{e["_d"].isoformat()}T{e["_start"]}{amsterdam_offset(e["_d"])}',
             "eventStatus": "https://schema.org/EventScheduled",
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-            "location": {"@type": "Place", "name": e.get("venue") or "Rotterdam", "address": address},
+            "location": dict({"@type": "Place", "name": e.get("venue") or "Rotterdam", "address": address}, **({"url": v["url"]} if v.get("url") else {})),
             "performer": {"@id": SITE_URL + "#peterspins"},
             "organizer": {"@type": "Organization", "name": e.get("venue") or "PeterSpins"},
             "image": SITE_URL + "og-image.jpg",

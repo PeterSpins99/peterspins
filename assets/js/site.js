@@ -47,8 +47,13 @@
       if (!li.dataset.private) {
         var item = document.createElement("li");
         item.appendChild(el("time", { datetime: li.querySelector("time").getAttribute("datetime") }, li.dataset.label));
-        var text = li.querySelector("strong").textContent + (li.dataset.venue ? " · " + li.dataset.venue : "");
-        item.appendChild(document.createTextNode(text));
+        item.appendChild(document.createTextNode(li.querySelector("strong").textContent));
+        if (li.dataset.venue) {
+          item.appendChild(document.createTextNode(" · "));
+          item.appendChild(li.dataset.venueUrl
+            ? el("a", { href: li.dataset.venueUrl, target: "_blank", rel: "noopener" }, li.dataset.venue)
+            : document.createTextNode(li.dataset.venue));
+        }
         past.insertBefore(item, past.firstChild);
       }
       li.remove();
