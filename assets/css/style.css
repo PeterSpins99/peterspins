@@ -134,7 +134,7 @@ p{margin:0}
 .photo figcaption{font-size:14px;color:var(--muted-3);letter-spacing:.04em}
 .photo-square img{aspect-ratio:1/1}
 .photo-tall{flex-basis:440px}
-.photo-tall img{aspect-ratio:4/5;object-position:60% 60%}
+.photo-tall img{aspect-ratio:4/5;object-position:50% 50%}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:8px}
 .facts div{border-top:2px solid var(--line);padding-top:14px}
 .facts b{display:block;font-family:var(--serif);font-weight:900;font-size:36px;line-height:1;color:var(--mustard)}
