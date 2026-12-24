@@ -58,28 +58,29 @@ def main():
     past = [e for e in past if e.get("public", True)]
     past.sort(key=lambda e: (e["_d"], e["_start"]), reverse=True)
 
+    def label(d):
+        return f"{d.day:02d}.{d.month:02d}"
+
     up_html = []
     for e in upcoming:
         when = e["_start"] + (f" – {e['_end']}" if e["_end"] else "")
         where = " · ".join(x for x in [e.get("venue", ""), when] if x)
         tag = e.get("tag", "")
-        tag_class = "tag tag-feest" if tag.lower() == "feest" else "tag"
         private = "" if e.get("public", True) else ' data-private="1"'
         up_html.append(
             f'<li class="event" data-end="{e["_finish"].isoformat(timespec="minutes")}"'
-            f' data-day="{e["_d"].day}" data-month="{MONTHS[e["_d"].month - 1]}"{private}>'
-            f'<time datetime="{e["_d"].isoformat()}"><b>{e["_d"].day}</b><span>{MONTHS[e["_d"].month - 1]}</span></time>'
-            f'<div class="what"><strong>{esc(e["title"])}</strong><span>{esc(where)}</span></div>'
-            + (f'<span class="{tag_class}">{esc(tag)}</span>' if tag else "")
+            f' data-label="{label(e["_d"])}" data-venue="{esc(e.get("venue", ""))}"{private}>'
+            f'<time datetime="{e["_d"].isoformat()}">{label(e["_d"])}</time>'
+            f'<div><strong>{esc(e["title"])}</strong><br><span class="where">{esc(where)}</span></div>'
+            + (f'<span class="tag">{esc(tag)}</span>' if tag else "")
             + "</li>"
         )
 
     past_html = []
     for e in past[:PAST_COUNT]:
-        venue = f' <span>· {esc(e["venue"])}</span>' if e.get("venue") else ""
+        venue = f' · {esc(e["venue"])}' if e.get("venue") else ""
         past_html.append(
-            f'<li><time datetime="{e["_d"].isoformat()}">{e["_d"].day} {MONTHS[e["_d"].month - 1]}</time>'
-            f'<span>{esc(e["title"])}{venue}</span></li>'
+            f'<li><time datetime="{e["_d"].isoformat()}">{label(e["_d"])}</time>{esc(e["title"])}{venue}</li>'
         )
 
     # gestructureerde gegevens voor Google

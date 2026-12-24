@@ -28,7 +28,7 @@
         var num = parts.tel.join("");
         var shown = "06 " + num.slice(1, 3) + " " + num.slice(3, 5) + " " + num.slice(5, 7) + " " + num.slice(7);
         var t = el("a", { href: "tel:+31" + num }, shown);
-        var wa = el("a", { href: "https://wa.me/31" + num, target: "_blank", rel: "noopener", class: "btn btn-wa" }, "WhatsApp");
+        var wa = el("a", { href: "https://wa.me/31" + num, target: "_blank", rel: "noopener", class: "wa" }, "WhatsApp");
         slot.appendChild(t);
         slot.appendChild(wa);
         t.focus();
@@ -46,14 +46,9 @@
       if (isNaN(end) || end >= now) return;
       if (!li.dataset.private) {
         var item = document.createElement("li");
-        var time = el("time", { datetime: li.querySelector("time").getAttribute("datetime") },
-          li.dataset.day + " " + li.dataset.month);
-        var title = li.querySelector(".what strong").textContent;
-        var where = (li.querySelector(".what span").textContent.split(" · ")[0] || "");
-        var span = el("span", {}, title);
-        if (where && !/^\d/.test(where)) span.appendChild(el("span", {}, " · " + where));
-        item.appendChild(time);
-        item.appendChild(span);
+        item.appendChild(el("time", { datetime: li.querySelector("time").getAttribute("datetime") }, li.dataset.label));
+        var text = li.querySelector("strong").textContent + (li.dataset.venue ? " · " + li.dataset.venue : "");
+        item.appendChild(document.createTextNode(text));
         past.insertBefore(item, past.firstChild);
       }
       li.remove();
