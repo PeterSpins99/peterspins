@@ -79,8 +79,14 @@ h1,h2,h3,p{margin:0}
 .feature blockquote span{color:var(--blue)}
 .feature figcaption{margin-top:16px;font-weight:700;font-size:17px}
 .feature{margin:0}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px;border-top:var(--rule);padding-top:28px}
-.quote{margin:0;display:flex;flex-direction:column;gap:14px}
+.quotes-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:var(--rule);padding-top:20px;font-size:17px}
+.quotes-nav{display:flex;gap:8px}
+.qbtn{width:48px;height:48px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:22px;font-weight:800;cursor:pointer}
+.qbtn:hover{background:var(--ink);color:var(--paper)}
+.qbtn:disabled{opacity:.3;cursor:default;background:transparent;color:var(--ink)}
+.quotes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(85%,300px),calc((100% - 80px)/3));gap:40px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:14px;overscroll-behavior-x:contain}
+.quotes>*{min-width:0}
+.quote{margin:0;display:flex;flex-direction:column;gap:14px;scroll-snap-align:start;border-left:1px solid var(--ink);padding-left:20px}
 .quote blockquote{margin:0;font-size:19px;font-style:italic}
 .quote figcaption{font-size:15px;font-weight:700}
 .quote figcaption span{font-weight:400}

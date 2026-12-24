@@ -58,7 +58,37 @@
     if (empty) empty.hidden = up.children.length > 0;
   }
 
-  /* 3. Formulier versturen zonder de pagina te verlaten */
+  /* 3. Recensies opzij bladeren */
+  var q = document.getElementById("quotes");
+  if (q) {
+    var btns = document.querySelectorAll(".qbtn");
+    var step = function () {
+      var card = q.querySelector(".quote");
+      return card ? card.getBoundingClientRect().width + 40 : q.clientWidth;
+    };
+    var update = function () {
+      btns.forEach(function (b) {
+        var dir = Number(b.dataset.q);
+        b.disabled = dir < 0 ? q.scrollLeft <= 4 : q.scrollLeft + q.clientWidth >= q.scrollWidth - 4;
+      });
+    };
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        q.scrollBy({ left: Number(b.dataset.q) * step(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      });
+    });
+    q.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        q.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * step() });
+      }
+    });
+    q.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
+  /* 4. Formulier versturen zonder de pagina te verlaten */
   var form = document.getElementById("contact-form");
   var status = document.getElementById("form-status");
   if (form && status && window.fetch) {
